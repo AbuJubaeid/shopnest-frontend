@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------
+   ShopNest design tokens
+   Palette: Ink (#161A2E), Marigold (#F2A33D), Emerald (#1E8E5A), Paper (#FAF8F4)
+   Type: Space Grotesk (display / numerals), Inter (body)
+   --------------------------------------------------------------------- */
+:root {
+  /* Fonts (self-hosted via @fontsource, imported in app/layout.tsx) */
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-space-grotesk: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  /* Brand */
+  --color-ink: #161a2e;
+  --color-ink-soft: #2a2f4a;
+  --color-marigold: #f2a33d;
+  --color-emerald: #1e8e5a;
+  --color-emerald-soft: #e4f3ec;
+  --color-paper: #faf8f4;
+  --color-paper-tint: #f3ecdf;
+
+  /* Surfaces */
+  --background: var(--color-paper);
+  --background-tint: var(--color-paper-tint);
+  --foreground: var(--color-ink);
+  --foreground-muted: #5b5f78;
+  --surface: #ffffff;
+  --surface-border: #e7e2d6;
+
+  /* Semantic */
+  --accent: var(--color-marigold);
+  --accent-foreground: var(--color-ink);
+  --success: var(--color-emerald);
+  --danger: #c83a3a;
+  --warning: #c98a1c;
+
+  /* Layout */
+  --container-max: 1400px;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(22, 26, 46, 0.04), 0 8px 24px -12px rgba(22, 26, 46, 0.12);
+  --shadow-pop: 0 12px 32px -8px rgba(22, 26, 46, 0.24);
+}
+
+.dark {
+  --background: #12131f;
+  --background-tint: #181a2b;
+  --foreground: #f3f1ea;
+  --foreground-muted: #a3a6bd;
+  --surface: #1b1d30;
+  --surface-border: #2c2f48;
+  --accent: var(--color-marigold);
+  --accent-foreground: #161a2e;
+  --success: #34b87c;
+  --color-emerald-soft: #173527;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+  --shadow-pop: 0 16px 40px -8px rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-tint: var(--background-tint);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-marigold: var(--color-marigold);
+  --color-emerald: var(--color-emerald);
+  --color-emerald-soft: var(--color-emerald-soft);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-inter);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-pill: var(--radius-pill);
+
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+* {
+  border-color: var(--surface-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+/* Signature element: the "price tag" treatment used for every price in the app */
+.price-tag {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.container-shop {
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .container-shop {
+    padding-inline: 2rem;
+  }
+}
+
+::selection {
+  background: var(--color-marigold);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--background-tint) 25%,
+    var(--surface-border) 37%,
+    var(--background-tint) 63%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.6s linear infinite;
+}
